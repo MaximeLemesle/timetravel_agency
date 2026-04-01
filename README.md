@@ -1,39 +1,67 @@
 # TimeTravel Agency
 
-Experience front-end premium pour une agence fictive de voyage temporel.
+---
 
-## Description
+### URL du site : https://timetravel-agency-flame.vercel.app/
 
-TimeTravel Agency met en scene trois voyages signatures:
-- Paris 1889
-- Cretace
-- Florence 1504
+### Repo git : https://github.com/MaximeLemesle/timetravel_agency.git
 
-Le projet privilegie une landing page claire, un univers dark premium, une consultation fluide des destinations et un chatbot visible avec reponses locales.
+---
+
+## Description du projet
+
+TimeTravel Agency est une webapp front-end fictive realisee sous la forme d'une single-page application. Le projet presente une agence de voyage temporel et trois destinations: Paris 1889, le Cretace et Florence 1504.
+
+L'application se concentre sur une interface de demonstration: page d'accueil, hero section, presentation de l'agence, section de destinations, cartes interactives, fiche detail et chatbot visible en bas a droite.
+
+## Objectifs
+
+- Proposer une landing page claire et responsive
+- Mettre en avant trois destinations avec un contenu centralise
+- Permettre la consultation d'un detail de destination sans changer de page
+- Integrer un chatbot front-end simple, sans backend obligatoire
+- Preparer un build statique deployable sur Vercel
 
 ## Stack technique
 
-- React
-- Vite
-- Tailwind CSS
+- React 19
+- Vite 6
+- Tailwind CSS 4 via `@tailwindcss/vite`
 - JavaScript
 
-## Features implementees
+Contrainte declaree dans le projet: Node.js `>=20`.
 
-- Header, hero et footer
+## Fonctionnalites implementees
+
+- Landing page / page d'accueil en une seule vue
+- Header avec navigation d'ancrage
+- Hero section avec CTA et mise en avant d'une destination
 - Presentation de l'agence
-- Trois cartes destinations interactives
-- Zone de detail dynamique selon la destination selectionnee
-- Widget chatbot flottant en bas a droite
-- Fallback local pour reponses chatbot
-- Placeholders d'images centralises
-- Structure prete pour deploiement Vercel
+- Section des 3 destinations
+- Cards interactives avec image, prix et resume
+- Zone de detail mise a jour selon la destination selectionnee
+- Chatbot flottant avec ouverture/fermeture et historique local
+- Reponses simulees pour le chatbot selon quelques mots-cles
+- Design responsive mobile / tablette / desktop
+- Build statique et configuration Vercel
 
-## Outils IA utilises
+## Structure du projet
 
-- Assistant de generation de code pour la structure front-end
-- Prompt system dedie au chatbot dans `src/chat/systemPrompt.js`
-- Fallback conversationnel local dans `src/chat/getChatResponse.js`
+```text
+site/
+├── public/images/          # visuels utilises par les destinations
+├── src/
+│   ├── chat/               # prompt systeme et fallback de reponse
+│   ├── components/         # Header, Hero, cards, detail, chatbot, footer
+│   ├── data/               # donnees centralisees des destinations
+│   ├── App.jsx             # composition de la page
+│   ├── main.jsx            # point d'entree React
+│   └── styles.css          # styles globaux et theming
+├── .env.example
+├── package.json
+├── vercel.json
+└── vite.config.js
+```
 
 ## Installation
 
@@ -41,35 +69,54 @@ Le projet privilegie une landing page claire, un univers dark premium, une consu
 npm install
 ```
 
-## Lancement
+## Lancement en local
+
+Scripts disponibles dans `package.json`:
+
+- `npm run dev` : lance le serveur de developpement Vite
+- `npm run build` : genere le build de production
+- `npm run preview` : previsualise localement le build produit
+
+Commande de demarrage:
 
 ```bash
 npm run dev
 ```
 
-## Build production
+## Build / production
 
 ```bash
 npm run build
 ```
 
-## Deploiement Vercel
+Le projet produit un site statique dans le dossier `dist/`. Le build a ete verifie localement.
 
-Le projet est une application Vite statique et peut etre deploye directement sur Vercel, sans backend custom.
+## Deploiement
 
-Configuration recommandee:
-- Framework Preset: `Vite`
-- Build Command: `npm run build`
-- Output Directory: `dist`
+Le projet est prepare pour Vercel avec un fichier `vercel.json`:
 
-Le fichier `vercel.json` fournit deja cette configuration.
+- `framework`: `vite`
+- `buildCommand`: `npm run build`
+- `outputDirectory`: `dist`
 
-## Remplacement des assets
+Le deploiement attendu est donc celui d'une application front-end statique, sans backend custom.
 
-Les placeholders sont dans `public/images/`.
-Remplacer ces fichiers ou mettre a jour les chemins dans `src/data/destinations.js`.
+## Outils IA utilises
 
-## Connexion future du chatbot
+Le repository contient une structure de chatbot dans `src/chat/`:
 
-Le fallback local est dans `src/chat/getChatResponse.js`.
-Pour connecter une vraie API, remplacer la logique TODO par un appel serverless ou une route API compatible avec votre fournisseur LLM.
+- `systemPrompt.js` : prompt systeme du chatbot
+- `getChatResponse.js` : logique locale de reponse simulee
+
+Aucune API IA externe n'est connectee a ce stade. La variable `VITE_LLM_API_URL` est presente dans `.env.example`, mais elle sert seulement de point de preparation pour une integration future.
+
+## Limites ou pistes d'amelioration
+
+- Le chatbot repose actuellement sur des reponses locales simulees
+- Il n'y a ni backend, ni authentification, ni persistence
+- Le projet ne contient pas de tests automatises
+- L'application ne comporte pas de routage multi-pages
+
+## Credits / cadre pedagogique
+
+Projet front-end fictif realise dans un cadre pedagogique / universitaire, avec un objectif de presentation technique simple: structurer une webapp React propre, responsive et deployable autour d'un sujet de demonstration.
